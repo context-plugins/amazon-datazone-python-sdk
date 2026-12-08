@@ -1,0 +1,20 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class StatusListMetadataGenerationRuns(str, Enum):
+    SUBMITTED = "SUBMITTED"
+    IN_PROGRESS = "IN_PROGRESS"
+    CANCELED = "CANCELED"
+    SUCCEEDED = "SUCCEEDED"
+    FAILED = "FAILED"
+    PARTIALLY_SUCCEEDED = "PARTIALLY_SUCCEEDED"
+
+    __str__ = str.__str__
+
+
+StatusListMetadataGenerationRunsOrStr: TypeAlias = Annotated[
+    StatusListMetadataGenerationRuns | str, open_enum_validator(StatusListMetadataGenerationRuns)
+]
